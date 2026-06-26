@@ -1,0 +1,35 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>contacto</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">contacto</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+
+  <ion-item>
+    <ion-input [(ngModel)]="nombre" placeholder="Nombre: "></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-input [(ngModel)]="email" placeholder="Email: "></ion-input>
+  </ion-item>
+  <ion-item>
+    <ion-textarea [(ngModel)]="mensaje" placeholder="Mensaje: "></ion-textarea>
+  </ion-item>
+  <ion-button expand="full" (click)="enviarFormulario()">
+    Enviar
+  </ion-button>
+
+  <div *ngIf="resultado">
+    <h3>Datos enviados:</h3>
+    <p>Nombre: {{ resultado.nombre }}</p>
+    <p>Email: {{ resultado.email }}</p>
+    <p>Mensaje: {{ resultado.mensaje }}</p>
+  </div>
+
+</ion-content>
